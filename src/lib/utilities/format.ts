@@ -48,17 +48,17 @@ function emptyCollectionToString(value: unknown): string {
  * strings
  *
  * @param value - The value to format
- * @param format - Optional format string or array of format strings to be
- *   chained in series
- * @param options - Optional config options which can affect things like
- *   truncation and time zones
+ * @param formatting - Optional formatting instructions
+ * @param formatting.format - Optional format string or array of format strings
+ *   to be chained in series
+ * @param formatting.options - Optional config options which can affect things
+ *   like truncation and time zones
  *
  * @returns - Formatted string
  */
 export function formatValue(
 	value: unknown,
-	format?: string | string[],
-	options?: FormatOptions,
+	{ format, options }: { format?: string | string[]; options?: FormatOptions } = {},
 ): string {
 	if (is.nullOrUndefined(format) || is.emptyArray(format) || is.emptyStringOrWhitespace(format)) {
 		return emptyCollectionToString(value)
@@ -74,7 +74,7 @@ export function formatValue(
 		// Apply each format string in sequence
 		let result = value
 		for (const aFormat of format) {
-			result = formatValue(result, aFormat, resolvedOptions)
+			result = formatValue(result, { format: aFormat, options: resolvedOptions })
 		}
 
 		return String(result)

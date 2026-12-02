@@ -19,7 +19,6 @@ export function universalTemplate(template: string, options: Options): Transform
 
 			default: {
 				log.warn(`No universal template handler for this file type yet: ${context.filePath.ext}`)
-				// eslint-disable-next-line unicorn/no-useless-undefined
 				return undefined
 			}
 		}

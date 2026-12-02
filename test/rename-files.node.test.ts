@@ -501,7 +501,6 @@ describe('generic file helper tests', () => {
 			transform: [
 				fileCallback(({ fileBuffer, fileInfo, filePath }) => {
 					callbackAccumulator.push({ fileBuffer, fileInfo, filePath })
-					// eslint-disable-next-line unicorn/no-useless-undefined
 					return undefined
 				}),
 			],

@@ -48,7 +48,7 @@ export function interpolateDocument(
 						})
 					: resolvedValue
 
-			return formatValue(cleanResolvedValue, pipeValues, options)
+			return formatValue(cleanResolvedValue, { format: pipeValues, options })
 		}
 
 		if (braceCount === 2) {
@@ -56,7 +56,7 @@ export function interpolateDocument(
 			try {
 				const selected = select(value, tree)
 				const extractedValue = selected === undefined ? '' : toString(selected)
-				return formatValue(extractedValue, pipeValues, options)
+				return formatValue(extractedValue, { format: pipeValues, options })
 			} catch {
 				// Return empty string if selection fails
 				return ''

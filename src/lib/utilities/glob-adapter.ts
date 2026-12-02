@@ -12,9 +12,11 @@ export type GlobAdapterOptions = {
 	onlyFiles?: boolean
 }
 
+/* eslint-disable ts/method-signature-style -- Method signatures keep bivariant parameter checking for consumer-implemented adapters; property signatures would tighten this public type. */
 export type GlobAdapter = {
 	globMatch(patterns: readonly string[] | string, options?: GlobAdapterOptions): Promise<string[]>
 }
+/* eslint-enable ts/method-signature-style */
 
 /**
  * Zod schema for GlobAdapterOptions, useful for the function definition

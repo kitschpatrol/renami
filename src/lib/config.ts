@@ -117,7 +117,7 @@ const OptionsSchema = z.strictObject({
 	dryRun: z.boolean(),
 	ignoreFolderNotes: z.boolean(),
 	locale: z.string().refine(isValidLocale, {
-		message: 'Invalid BCP-47 locale tag',
+		error: 'Invalid BCP-47 locale tag',
 	}),
 	maxLength: z.number().int().positive().lte(1000),
 	strict: z.boolean(),
