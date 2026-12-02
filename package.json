@@ -1,6 +1,6 @@
 {
 	"name": "@kitschpatrol/renami",
-	"version": "0.3.4",
+	"version": "0.3.5",
 	"description": "CLI tool and TypeScript library for config-driven and content-aware automatic filename management.",
 	"keywords": [
 		"rename",

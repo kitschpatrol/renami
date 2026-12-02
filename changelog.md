@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [0.3.5] - 2026-12-02
+
+### Maintenance
+
+- Backfill the changelog and automate new entries with `chagent` 0.9 during `pnpm release`. Update the GitHub Actions that extract release notes and publish GitHub releases.
+- Upgrade pnpm to 12.25.1, add release-age exceptions for three development tools, and refresh the GitHub Actions for CI setup, repository metadata, and dependency updates.
+- Refresh shared configuration, `tsdown`, Vitest, `brewpub`, and the CLI help and time-zone data dependencies. Adapt locale validation and internal template formatting to the updated lint rules.
+
 ## [0.3.4] - 2026-11-02
 
 ### Maintenance
@@ -149,3 +159,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.3.2]: https://github.com/kitschpatrol/renami/compare/v0.3.1...v0.3.2
 [0.3.3]: https://github.com/kitschpatrol/renami/compare/v0.3.2...v0.3.3
 [0.3.4]: https://github.com/kitschpatrol/renami/compare/v0.3.3...v0.3.4
+[0.3.5]: https://github.com/kitschpatrol/renami/compare/v0.3.4...v0.3.5
