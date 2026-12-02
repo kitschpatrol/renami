@@ -2,6 +2,7 @@ import is from '@sindresorhus/is'
 import { z } from 'zod'
 import { ENVIRONMENT } from './platform'
 
+/* eslint-disable ts/method-signature-style -- Method signatures keep bivariant parameter checking for consumer-implemented adapters; property signatures would tighten this public type. */
 export type FileAdapter = {
 	readFile(filePath: string): Promise<string>
 	// Simpler than making the user implement overloads
@@ -15,6 +16,7 @@ export type FileAdapter = {
 	}>
 	writeFile(filePath: string, data: string): Promise<void> // Not used, yet
 }
+/* eslint-enable ts/method-signature-style */
 
 /**
  * Zod schema for FileAdapter, validates that the value has the expected
