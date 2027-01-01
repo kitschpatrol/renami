@@ -1,10 +1,9 @@
-import type { Node } from 'unist-util-select'
+import type { Root as MarkdownAst } from 'mdast'
 import { isArray, isObject, isString } from '@sindresorhus/is'
 import { toString } from 'mdast-util-to-string'
 import propertyExpr from 'property-expr'
 import { select } from 'unist-util-select'
 import type { Options } from '../../config'
-import type { InterpolationContext } from './core'
 import { defaultOptions } from '../../config'
 import { formatValue } from '../format'
 import { stringifyCompact } from '../json'
@@ -23,10 +22,10 @@ import { interpolate } from './core'
 export function interpolateDocument(
 	template: string,
 	metadata: Record<string, unknown>,
-	tree: Node,
+	tree: MarkdownAst,
 	options: Options = defaultOptions,
 ): string | undefined {
-	const result = interpolate(template, (context: InterpolationContext) => {
+	const result = interpolate(template, (context) => {
 		const { braceCount, pipeValues, value } = context
 
 		// Handle different brace counts

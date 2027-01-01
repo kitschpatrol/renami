@@ -75,6 +75,7 @@ async function getMaskedMatchedFiles(
  *
  * @returns A report of the renaming process
  */
+// eslint-disable-next-line unicorn/prefer-default-parameters -- A default parameter would not replace `null`, which JavaScript callers can pass today.
 export async function renami(options?: {
 	/**
 	 * Can be a path to config file, a config object, or undefined to attempt
@@ -131,6 +132,7 @@ export async function renami(options?: {
 
 	const maskedMatches = await getMaskedMatchedFiles(rules, configCwd, globAdapter)
 
+	// eslint-disable-next-line unicorn/prefer-default-parameters -- A destructuring default would not replace `null` rule options from user config.
 	for (const [index, { options: transformOptions, pattern, transform }] of rules.entries()) {
 		const filePaths = maskedMatches[index] ?? []
 		const ruleOptions = deepmerge(defaultTransformOptions, transformOptions ?? {})
