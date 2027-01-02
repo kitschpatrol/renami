@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.3.6] - 2027-01-01
+
+### Added
+
+- Support `[attr|=value]` selectors in Markdown templates for exact and hyphen-prefixed matches. Escape the pipe in the template, as in `{{text[value\|=draft]}}`.
+
+### Changed
+
+- **Breaking:** Use `globby` 17 for the default Node.js glob matcher. Rule patterns starting with `!(`, such as `!(*.test.js)`, now act as extglobs and can select files on their own.
+- **Breaking:** Match `[attr~=value]` against whitespace-separated words in string attributes in Markdown templates. Joined array values no longer match.
+- **Breaking:** Return an empty string for Markdown placeholders that use selector namespaces or column combinators.
+
+### Fixed
+
+- Correct file matching when glob patterns exclude files and subsequent patterns re-include them.
+- Correct Markdown selector matching for empty attribute values and case-insensitive comparisons.
+
+### Security
+
+- Upgrade `deepmerge-ts` to 9 to include the stack exhaustion fix for GHSA-5gm6-v9gj-3pwc. Configuration merges now throw at the 1,000-level depth limit.
+
+### Maintenance
+
+- Upgrade `unist-util-select` to 6 and use the `mdast` `Root` type internally for Markdown interpolation. Refresh `unified`, `vfile`, and `yargs`.
+- Refresh shared configuration, `chagent`, `tsdown`, and the CLI help and time-zone data dependencies. Adapt option handling, string conversion, and Unicode tests to the updated lint rules.
+- Upgrade pnpm to 12.31.0, move the ESLint 10 peer exception for `eslint-plugin-jsx-a11y` to a `:peer` override, and remove three release-age exceptions and the obsolete `unrs-resolver` build approval.
+- Use `git merge-base --is-ancestor` to verify release tags against the default branch. Refresh GitHub Actions for Node.js setup, release notes, repository metadata, and dependency updates.
+
 ## [0.3.5] - 2026-12-02
 
 ### Maintenance
@@ -160,3 +188,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.3.3]: https://github.com/kitschpatrol/renami/compare/v0.3.2...v0.3.3
 [0.3.4]: https://github.com/kitschpatrol/renami/compare/v0.3.3...v0.3.4
 [0.3.5]: https://github.com/kitschpatrol/renami/compare/v0.3.4...v0.3.5
+[0.3.6]: https://github.com/kitschpatrol/renami/compare/v0.3.5...v0.3.6
