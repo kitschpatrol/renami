@@ -126,8 +126,8 @@ function processTokenEscapes(tokenRaw: string): string {
  *
  * 1. Loop through the template one character at a time.
  *
- * - If a backslash is encountered and the next character is one of `{`, `}`, `|`,
- *   or `\`, output the next character literally and skip the escape.
+ * - If a backslash is encountered and the next character is one of `{`, `}`,
+ *   `|`, or `\`, output the next character literally and skip the escape.
  *
  * 2. When an unescaped `{` is found, start processing a token: a. Count all
  *    consecutive `{` characters; this count is stored as `braceCount`. b. Mark
@@ -144,9 +144,9 @@ function processTokenEscapes(tokenRaw: string): string {
  *
  * 4. If a valid closing delimiter candidate was found:
  *
- * - The token’s raw content is defined as the slice from the content start up to
- *   the candidate’s position plus any extra `}` (i.e. candidateRun – braceCount
- *   extra characters are included).
+ * - The token’s raw content is defined as the slice from the content start up
+ *   to the candidate’s position plus any extra `}` (i.e. candidateRun –
+ *   braceCount extra characters are included).
  * - Update the global index to skip over the entire closing delimiter.
  *
  * 5. Process escapes in the raw token content:
@@ -158,13 +158,13 @@ function processTokenEscapes(tokenRaw: string): string {
  * 6. Split the processed token on literal pipe characters.
  *
  * - The first segment becomes the token’s main value.
- * - Any additional segments become the pipe values. If there is exactly one extra
- *   segment and it’s empty, return the constant EMPTY_ARRAY.
+ * - Any additional segments become the pipe values. If there is exactly one
+ *   extra segment and it’s empty, return the constant EMPTY_ARRAY.
  *
- * 7. Call the provided handler with an InterpolationContext object and append its
- *    return value to the result.
- * 8. If no valid closing delimiter is found, output the token’s starting brace(s)
- *    and subsequent text literally.
+ * 7. Call the provided handler with an InterpolationContext object and append
+ *    its return value to the result.
+ * 8. If no valid closing delimiter is found, output the token’s starting
+ *    brace(s) and subsequent text literally.
  *
  * @param template The template string.
  * @param handler A function that receives the context for each interpolation

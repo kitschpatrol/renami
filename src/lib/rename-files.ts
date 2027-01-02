@@ -137,11 +137,11 @@ export async function renameFiles(options: {
 	const {
 		fileAdapter = await getDefaultFileAdapter(),
 		filePaths,
-		options: transformOptions,
+		options: transformOptions = {},
 		transform = [],
 	} = options
 
-	const localOptions = deepmerge(defaultOptions, transformOptions ?? {})
+	const localOptions = deepmerge(defaultOptions, transformOptions)
 	const {
 		caseType,
 		collapseDuplicateWhitespace,
@@ -320,7 +320,7 @@ export async function renameFiles(options: {
 
 	// Increment duplicates, truncating first to make room for the max increment width
 	for (const group of duplicateGroups) {
-		const maxLengthWithIncrement = maxLength - ` (${group.length.toString().length})`.length
+		const maxLengthWithIncrement = maxLength - ` (${String(group.length).length})`.length
 		for (const [index, task] of group.entries()) {
 			const pathObject = path.parse(task.filePathRenamed!)
 

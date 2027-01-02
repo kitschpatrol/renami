@@ -2,6 +2,9 @@ import { describe, expect, test } from 'vitest'
 
 const SAFE_FILENAME_PATTERN_REGEX = /file.+name.+with.+invalid.+chars/v
 const PRESERVED_CASE_REGEX = /File-NAME_example/v
+const COMBINING_ACUTE_ACCENT = '\u{301}'
+const ZERO_WIDTH_JOINER = '\u{200D}'
+const NO_BREAK_SPACE = '\u{A0}'
 import { isDateFnsFormatString } from '../src/lib/utilities/date'
 import { isNumerableFormatString } from '../src/lib/utilities/number'
 import {
@@ -35,7 +38,7 @@ describe('getSafeFilename', () => {
 
 	test('applies Unicode normalization', () => {
 		// Create a string with a combining character that should be normalized
-		const nonNormalizedString = 'cafe\u{301}' // Café with combining acute accent
+		const nonNormalizedString = `cafe${COMBINING_ACUTE_ACCENT}` // Café with combining acute accent
 		const result = getSafeFilename(nonNormalizedString)
 
 		// The result should be the NFC normalized form
@@ -395,15 +398,15 @@ describe('getUnicodeCodePoints', () => {
 		expect(getUnicodeCodePoints('é')).toEqual(['e9'])
 
 		// E with combining acute accent
-		expect(getUnicodeCodePoints('e\u{301}')).toEqual(['65', '301'])
+		expect(getUnicodeCodePoints(`e${COMBINING_ACUTE_ACCENT}`)).toEqual(['65', '301'])
 	})
 
 	test('handles special Unicode characters', () => {
 		// Zero-width joiner
-		expect(getUnicodeCodePoints('\u{200D}')).toEqual(['200d'])
+		expect(getUnicodeCodePoints(ZERO_WIDTH_JOINER)).toEqual(['200d'])
 
 		// Non-breaking space
-		expect(getUnicodeCodePoints('\u{A0}')).toEqual(['a0'])
+		expect(getUnicodeCodePoints(NO_BREAK_SPACE)).toEqual(['a0'])
 	})
 
 	test('handles multi-code point characters', () => {

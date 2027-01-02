@@ -167,7 +167,7 @@ function stringifyCompactInternal(
 		}
 
 		if (typeof value === 'bigint') {
-			return value.toString()
+			return String(value)
 		}
 
 		if (typeof value === 'function') {
@@ -220,7 +220,7 @@ function stringifyCompactInternal(
 		// Handle Set objects
 		if (value instanceof Set) {
 			const values = Array.from(value, (v, i) =>
-				stringifyCompactInternal(v, options, [...path, i.toString()], seen, depth + 1),
+				stringifyCompactInternal(v, options, [...path, String(i)], seen, depth + 1),
 			).filter((v) => v !== '__SKIP_THIS_VALUE__')
 
 			return values.join(delimiter)
@@ -229,9 +229,7 @@ function stringifyCompactInternal(
 		// Handle arrays
 		if (Array.isArray(value)) {
 			const items = value
-				.map((v, i) =>
-					stringifyCompactInternal(v, options, [...path, i.toString()], seen, depth + 1),
-				)
+				.map((v, i) => stringifyCompactInternal(v, options, [...path, String(i)], seen, depth + 1))
 				.filter((v) => v !== '__SKIP_THIS_VALUE__')
 
 			return items.join(delimiter)
